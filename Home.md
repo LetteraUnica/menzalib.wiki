@@ -4,3 +4,6 @@ Si possono trovare funzioni che calcolano l'errore associato alle misure con mul
 Funzioni che propagano l'errore delle operazioni matematiche più comuni come prodotto, logaritmo ecc... [**funzioni propagazione errori**](https://github.com/LetteraUnica/menzalib/wiki/Propagazione-errori).  
 Una funzione che esegue il `curve_fit` considerando anche gli errori sulla x e un'altra funzione che calcola chi2 e p\_value [**funzioni di fit**](https://github.com/LetteraUnica/menzalib/wiki/Funzioni-di-fit).  
 Infine funzioni che permettono stampare una tabella in LaTeX senza dover riscrivere tutti i dati tra $ ed & [**Funzioni LaTeX**](https://github.com/LetteraUnica/menzalib/wiki/Funzioni-per-latex).
+
+### Come installare
+scrivere su terminale `pip install menzalib', e se non si ha il pacchetto `Numdifftools' scrivere anche 'pip install Numdifftools'
