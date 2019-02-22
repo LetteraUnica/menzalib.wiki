@@ -6,4 +6,4 @@ Una funzione che esegue il `curve_fit` considerando anche gli errori sulla x e u
 Infine funzioni che permettono stampare una tabella in LaTeX senza dover riscrivere tutti i dati tra $ ed & [**Funzioni LaTeX**](https://github.com/LetteraUnica/menzalib/wiki/Funzioni-per-latex).
 
 ### Come installare
-scrivere su terminale `pip install menzalib', e se non si ha il pacchetto `Numdifftools' scrivere anche 'pip install Numdifftools'
+scrivere su terminale `pip install menzalib`, e se non si ha il pacchetto [Numdifftools](https://pypi.org/project/Numdifftools/) scrivere anche `pip install Numdifftools`
