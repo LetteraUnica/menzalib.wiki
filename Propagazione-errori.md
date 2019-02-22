@@ -1,3 +1,4 @@
+### Errore rapporo
 `drapp(x, dx, y, dy)` Propaga l'errore su x/y
 ```python
 # Es: Calcolo dell'errore su (1 +- 0.1) / (2 +- 0.3)
@@ -7,7 +8,7 @@ array(0.09013878)
 >>> mz.drapp([1,2,3], [0.1, 0.2, 0.3], 10, 0.5)
 array([0.01118034, 0.02236068, 0.03354102])
 ```
-
+### Errore prodotto
 `dprod(x, dx, y, dy)` Propaga l'errore su x*y
 
 ```python
@@ -19,7 +20,7 @@ array(0.36055513)
 array([1.11803399, 2.23606798, 3.35410197])
 ```
 
-
+### Errore potenza
 `dpoli(x, dx, a, da=0)` Propaga l'errore su x^a, di default l'errore sull'esponente è nullo
 ```python
 # Es: Calcolo dell'errore su (1 +- 0.1)^2
@@ -33,7 +34,7 @@ array([ 0.4,  6.4, 32.4])
 >>> mz.dpoli(2, 0, 3, 0.2)
 1.1090354888959124
 ```
-
+### Errore logaritmo
 `dlog(x, dx, base="e")` Propaga l'errore sul logaritmo naturale di x
 
 ```python
@@ -49,7 +50,7 @@ array([0.1, 0.1, 0.1])
 0.08685889638065036
 ```
 
-
+### Errore decibel
 `d_dB(x, dx)` Propaga l'errore sulla funzione f(x)=20*log_10(x), utile per fare l'errore sui decibel
 
 ```python
@@ -61,9 +62,3 @@ array([0.1, 0.1, 0.1])
 >>> mz.d_dB([1,2,3], [0.1, 0.2, 0.3])
 [0.86858896 0.86858896 0.86858896]
 ```
-
-
-`int_rette(popt1,popt2,pcov1,pcov2)`  
-Calcola l'intersezione di due rette y=mx+q con errore sulla x del punto di intersezione  
-popt1,popt2: Parametri ottimali della retta dove popt[0]=q e popt[1]=m  
-pcov1,pcov2: Matrice di covarianza dei parametri della retta
