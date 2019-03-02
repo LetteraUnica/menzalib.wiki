@@ -62,3 +62,35 @@ array([0.1, 0.1, 0.1])
 >>> mz.d_dB([1,2,3], [0.1, 0.2, 0.3])
 [0.86858896 0.86858896 0.86858896]
 ```
+### Propagazione errore generico
+`dy(f, x, pcov,jac=None)`
+sia f:Rn->Rm e x in Rn, y=f(x) in Rm e pcov la matrice di covarianza di x `dy` calcola la matrice di covarianza di y. Detto in poche parole, propaga l'errore di una funzione generica.
+I parametri sono:
+- f: funzione che lega la x e la y
+- x: valore sperimentale o di fit
+- pcov: matrice di covarianza, o vettore di errori
+- jac: Opzionale, jacobiana di f, se non inserita viene calcolata numericamente
+```python
+# Es: Calcolo l'errore di y=f(x)=x^2+1/sin(x) con x=2+-0.2
+>>> import menzalib as mz
+>>> def f(x):
+...   return x**2+1/np.sin(x)
+>>> y=f(2)
+>>> dy=mz.dy(f,2,0.1)
+>>> print(y,'+-',dy)
+5.099750170294616 +- 0.4503308973344342
+
+
+# Es: Calcolo l'errore di y=f(x)=[x^2+1/sin(x),x^2 + 1/cos(x)] con x=2+-0.2
+>>> import menzalib as mz
+>>> def f(x):
+...   return [x**2+1/np.sin(x),x**2 + 1/np.cos(x)]
+>>> y=f(2)
+>>> dy=mz.dy(f,2,0.1)
+>>> print(y,'+-',dy)
+[5.099750170294616, 1.597002038277619] +- [0.4503309  0.92506463]
+```
+
+### Jacobiana
+`jacobiana(f,x)`
+Calcola la jacobiana di f nel punto x
