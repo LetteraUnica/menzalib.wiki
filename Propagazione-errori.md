@@ -74,7 +74,7 @@ I parametri sono:
 # Es: Calcolo l'errore di y=f(x)=x^2+1/sin(x) con x=2+-0.2
 >>> import menzalib as mz
 >>> def f(x):
-...   return x**2+1/np.sin(x)
+...    return x**2+1/np.sin(x)
 >>> y=f(2)
 >>> dy=mz.dy(f,2,0.1)
 >>> print(y,'+-',dy)
@@ -82,13 +82,21 @@ I parametri sono:
 
 
 # Es: Calcolo l'errore di y=f(x)=[x^2+1/sin(x),x^2 + 1/cos(x)] con x=2+-0.2
->>> import menzalib as mz
 >>> def f(x):
-...   return [x**2+1/np.sin(x),x**2 + 1/np.cos(x)]
+...    return [x**2+1/np.sin(x),x**2 + 1/np.cos(x)]
 >>> y=f(2)
 >>> dy=mz.dy(f,2,0.1)
 >>> print(y,'+-',dy)
 [5.099750170294616, 1.597002038277619] +- [0.4503309  0.92506463]
+
+
+# Es: Calcolo l'errore di z=f(x,y)=[x^2+1/sin(y),y^2 + 1/cos(x)] con x=2+-0.1 e y=3+-0.2
+>>>def f(x):
+...    return [x[0]**2+1/np.sin(x[1]),x[1]**2 + 1/np.cos(x[0])]
+>>>print(mz.dy(f,[2,3],[0.1,0.2]))
+#Matrice di covarianza in uscita
+[[22.26750442  7.85835627]
+ [ 7.85835627  3.15546014]]
 ```
 
 ### Jacobiana
