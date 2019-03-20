@@ -71,7 +71,7 @@ I parametri sono:
 - pcov: matrice di covarianza, o vettore di errori
 - jac: Opzionale, jacobiana di f, se non inserita viene calcolata numericamente
 ```python
-# Es: Calcolo l'errore di y=f(x)=x^2+1/sin(x) con x=2+-0.2
+# Es: Calcolo l'errore di y=f(x)=x^2+1/sin(x) con x=2+-0.1
 >>> import menzalib as mz
 >>> def f(x):
 ...    return x**2+1/np.sin(x)
@@ -81,7 +81,7 @@ I parametri sono:
 5.099750170294616 +- 0.4503308973344342
 
 
-# Es: Calcolo l'errore di y=f(x)=[x^2+1/sin(x),x^2 + 1/cos(x)] con x=2+-0.2
+# Es: Calcolo l'errore di y=f(x)=[x^2+1/sin(x),x^2 + 1/cos(x)] con x=2+-0.1
 >>> def f(x):
 ...    return [x**2+1/np.sin(x),x**2 + 1/np.cos(x)]
 >>> y=f(2)
