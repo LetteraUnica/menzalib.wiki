@@ -6,7 +6,7 @@ supponendo di utilizzare la scala appropriata per la misura
 `dVdig(V)` Computa l'errore sulla misura di ddp del multimetro digitale
 supponendo di utilizzare la scala appropriata per la misura
 
-### Errore votaggio (oscilloscopio)
+### Errore voltaggio (oscilloscopio)
 `dVosc(V)` Computa l'errore sulla misura di voltaggio dell'oscilloscopio
 supponendo di utilizzare la scala "coarse" appropriata per la misura
 
