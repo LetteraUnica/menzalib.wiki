@@ -1,4 +1,4 @@
-### Errore rapporo
+### Errore rapporto
 `drapp(x, dx, y, dy)` Propaga l'errore su x/y
 ```python
 # Es: Calcolo dell'errore su (1 +- 0.1) / (2 +- 0.3)
