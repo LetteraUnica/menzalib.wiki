@@ -22,7 +22,7 @@ Calcola il chi2 e il pvalue di un fit con una funzione f(x, ...) con parametri o
 - f : Funzione di fit nella forma f(x, popt)
 - x : Variabile indipendente dove i dati sono misurati
 - y : I dati dipendenti y=f(x, ...)
-- dy: Opzionale, errori sulla y dei punti sperimentali, default=None
+- dy: Errori sulla y dei punti sperimentali, default=None
 - popt: Array con i parametri ottimali di fit
 - dx: Opzionale, errori sulla x dei punti sperimentali, default=None
 - df: Opzionale, derivata della funzione di fit, deve essere nella forma df(x, popt) default: None, ovvero derivata approssimata numericamente
