@@ -12,7 +12,7 @@ In ordine i parametri sono:
 - df: Opzionale, derivata della funzione di fit, deve essere nella forma df(x, popt) default: None, ovvero derivata approssimata numericamente
 - nit: Opzionale, numero massimo di cicli per propagare le incertezze efficaci, default=10
 - absolute_sigma: Opzionale, per una spiegazione dettagliata vedere la pagina sulla
-    funzione curve fit di scipy, default=False
+    funzione [curve fit](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.curve_fit.html) di scipy, default=False
 - chi2pval: Opzionale, se chi2pval=True la funzione restituisce anche, in ordine:
     errore sui parametri ottimali, chi_quadro, pvalue, default=False
 
