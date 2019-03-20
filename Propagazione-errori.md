@@ -109,4 +109,27 @@ I parametri sono:
 
 ### Jacobiana
 `jacobiana(f,x)`
-Calcola la jacobiana di f nel punto x
+Calcola la jacobiana di una funzione f in un punto x. Ovvero la matrice delle derivate prime di f: R^n->R^m in x   Parametri:  
+- f(x, y, ...): funzione multidimensionale di cui fare la jacobiana  
+- x: tupla, array o numpy array che indica il punto in cui calcolare la jacobiana  
+
+```python
+# Es: Calcolare la jacobiana di f(x)=exp(x) in x=2
+>>> import numpy as np
+>>> import menzalib as mz
+>>> def f(x):
+...     return np.exp(np.sin(x)) 
+>>> mz.jacobiana(f,2)
+7.38905609893065
+
+# Es: Calcolo della jacobiana di g(x,y)=[sin(x)*cos(y), y*exp(x)] in (x, y) = (1, 3)
+>>> def g(x,y):
+...     return [np.sin(x)*np.cos(y), y*np.exp(x)]
+>>> mz.jacobiana(g, [1,3])
+array([[-0.53489523, -0.11874839],
+    [ 8.15484549,  2.71828183]])
+```    
+Casi particolari:  
+Indico con J(x) la jacobiana di f in x  
+Se f: R->R ==> J(x)=f'(x)  
+Se f: R^n->R ==> J(x)=gradiente(f)(x)
