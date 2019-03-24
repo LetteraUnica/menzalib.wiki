@@ -44,14 +44,19 @@ $(4.59\pm0.01)\times 10^{4}$
 ```
 
 ### Notazione scientifica di valore con errore
-`nes_tex(n,nrif=Null,nult=Null)`
+`nes_tex(x,dx)`
 ```python
 # Es: misuro x=45.897 +- 135
->>> mz.ne_tex(45897,135)
+>>> mz.nes_tex(45897,135)
+
+#Es: voglio solo il valore di x=45.897
+>>> mz.nes_tex(45897)
 ```
 Output:
 ```latex
 $4.59\\times 10^{4}$', '$0.01\\times 10^{4}$
+
+$4.59\times 10^{4}$
 ```
 ### Tabella per latex
 `mat_tex(Matrice,titolo=None,file=None)`
