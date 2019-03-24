@@ -1,24 +1,32 @@
 ### Notazione scientifica
-`ns_tex(n,nrif)`  
+`ns_tex(n,nrif=Null,nult=Null)`  
 Funzione della notazione scientifica di un singolo numero con un numero di riferimento nrif scritto in latex.
 i parametri sono:
 - n: numero da portare in notazione scientifico
 - nrif: Opzionale, serve a dire a che ordine di grandezza deve essere portato il numero, se non specificato assume il valore di n
+-nult: Opzionale, serve a dire quante cifre scrivere dopo la virgola 
 
 ```python
 # Es: Porto in notazione scientifica 45.897.241
 >>> import menzalib as mz
->>> mz.ns_tex(45897241)
+>>> mz.ns_tex(5162738)
 
-# Es: Porto in notazione scientifica 45.897.241 con l'ordine di grandezza di 135.627
->>> mz.ns_tex(45897241,135627)
+# Es: Porto in notazione scientifica 45.897 con l'ordine di grandezza di 135
+>>> mz.ns_tex(45897,135)
+
+#Es:Porto in notazione scientifica 45.897 con l'ordine di grandezza di 135 e
+#scrivo i numeri dopo la virgola fino all'ordine di grandezza di 3 (assicurati che quelle cifre esistano)
+>>> mz.ns_tex(45897,135,3)
 ```
 Output:
 ```latex
 $4.59\times 10^{7}$
 
-$458.97\times 10^{5}$
+$458.0\times 10^{2}$
+
+$458.97\\times 10^{2}$
 ```
+
 ### Notazione scientifica con errore
 `ne_tex(x,dx)` Ritorna una stringa latex con il valore x e l'errore
 Parametri:
@@ -26,15 +34,25 @@ Parametri:
 - dx: errore
 
 ```python
-# Es: misuro x=45.897.241 +- 135.627
+# Es: misuro x=45.897 +- 135
 >>> import menzalib as mz
->>> mz.ne_tex(45897241,135627)
+>>> mz.ne_tex(45897,135)
 ```
 Output:
 ```latex
-$(4.59\pm0.01)\times 10^{7}$
+$(4.59\pm0.01)\times 10^{4}$
 ```
 
+### Notazione scientifica di valore con errore
+`nes_tex(n,nrif=Null,nult=Null)`
+```python
+# Es: misuro x=45.897 +- 135
+>>> mz.ne_tex(45897,135)
+```
+Output:
+```latex
+$4.59\\times 10^{4}$', '$0.01\\times 10^{4}$
+```
 ### Tabella per latex
 `mat_tex(Matrice,titolo=None,file=None)`
 Stampa su terminale una matrice fatta di stringhe per latex
