@@ -63,29 +63,12 @@ array([0.1, 0.1, 0.1])
 [0.86858896 0.86858896 0.86858896]
 ```
 ### Propagazione errore generico
-    Data una variabile aleatoria x, calcola matrice di covarianza della
-    variabile aleatoria y=f(x). Nota che la matrice di covarianza corrisponde
-    all'errore al quadrato, di conseguenza in caso di funzione da R^n->R
-    si deve fare la radice per ottenere l'errore
+Data una variabile aleatoria x, calcola matrice di covarianza della variabile aleatoria y=f(x). Nota che la matrice di covarianza corrisponde all'errore al quadrato, di conseguenza in caso di funzione da R^n->R si deve fare la radice per ottenere l'errore  
 
-    Il calcolo di default è fatto probabilisticamente, ovvero non si propaga
-    l'errore usando la derivata ma si fa un sampling dalla distribuzione della x,
-    poi successivamente si ricostruisce la matrice di convarianza della y.
-    Questo metodo è esatto e funziona anche se la funzione f è in presenza di
-    un massimo o un minimo, tuttavia in questi casi la distribuzione della y
-    non è più gaussiana e vanno trattati con cura, la funzione notifica questo
-    con un warning.
-    L'unico problema di questo metodo è che potrebbe essere lento, sopratutto
-    nel caso di funzioni f molto complicate e/o con output in alta dimensione,
-    se la funzione risulta lenta si può abbassare il parametro n_samples, 
-    tenendo conto del fatto che l'errore relativo su ciascun elemento della
-    matrice di covarianza va come 1/sqrt(n_samples), di default n_samples=1e6 
-    cosi' l'errore è sulla terza cifra.
+Il calcolo di default è fatto probabilisticamente, ovvero non si propaga l'errore usando la derivata ma si fa un sampling dalla distribuzione della x, poi successivamente si ricostruisce la matrice di convarianza della y. Questo metodo è esatto e funziona anche se la funzione f è in presenza di un massimo o un minimo, tuttavia in questi casi la distribuzione della y non è più gaussiana e vanno trattati con cura, la funzione notifica questo con un warning.  
+L'unico problema di questo metodo è che potrebbe essere lento, sopratutto nel caso di funzioni f molto complicate e/o con output in alta dimensione, se la funzione risulta lenta si può abbassare il parametro n_samples, tenendo conto del fatto che l'errore relativo su ciascun elemento della matrice di covarianza va come 1/sqrt(n_samples), di default n_samples=1e6 cosi' l'errore è sulla terza cifra.  
 
-    Se si vuole propagare gli errori col metodo "classico" si può passare
-    come argomento in jac una funzione che calcola la jacobiana nel punto x,
-    un buon pacchetto per calcolare la jacobiana senza smattare è jax,
-    sviluppato da google: https://github.com/google/jax
+Se si vuole propagare gli errori col metodo "classico" si può passare come argomento in jac una funzione che calcola la jacobiana nel punto x, un buon pacchetto per calcolare la jacobiana senza smattare è [jax](https://github.com/google/jax), sviluppato da google  
 
     Args:
         f(x, y, ...): funzione R^n->R^m che restituisce y=f(x)
@@ -162,3 +145,13 @@ Casi particolari:
 Indico con J(x) la jacobiana di f in x  
 Se f: R->R ==> J(x)=f'(x)  
 Se f: R^n->R ==> J(x)=gradiente(f)(x)
+
+### Propagazione errore su array
+def propagate_errors(f, x, dx, jac=None, n_samples=1e4, seed=42):
+    """Propagates the errors over all the elements of the array x
+    To see how the error propagation is performed see the documentation
+    of dy
+
+    Returns:
+        [array]: Array with the same size of x with the errors 
+    """
