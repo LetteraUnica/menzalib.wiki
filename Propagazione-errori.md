@@ -70,6 +70,7 @@ L'unico problema di questo metodo è che potrebbe essere lento, sopratutto nel c
 
 Se si vuole propagare gli errori col metodo "classico" si può passare come argomento in jac una funzione che calcola la jacobiana nel punto x, un buon pacchetto per calcolare la jacobiana senza smattare è [jax](https://github.com/google/jax), sviluppato da google  
 
+```python
     def dy(f, x, pcov, jac=None, n_samples=1e6, seed=42)
     Args:
         f(x, y, ...): funzione R^n->R^m che restituisce y=f(x)
@@ -83,7 +84,7 @@ Se si vuole propagare gli errori col metodo "classico" si può passare come argo
 
     Returns:
         [float, 2d array]: Matrice di covarianza di y=f(x)
-```python
+
 # Es: Calcolo l'errore di y=f(x)=x^2+1/sin(x) con x=2+-0.1
 >>> import menzalib as mz
 >>> def f(x):
@@ -148,11 +149,13 @@ Se f: R->R ==> J(x)=f'(x)
 Se f: R^n->R ==> J(x)=gradiente(f)(x)
 
 ### Propagazione errore su array
-    propagate_errors(f, x, dx, jac=None, n_samples=1e4, seed=42):
+
+```python
+    def propagate_errors(f, x, dx, jac=None, n_samples=1e4, seed=42):
     Propagates the errors over all the elements of the array x
     To see how the error propagation is performed see the documentation
     of dy
 
     Returns:
         [array]: Array with the same size of x with the errors 
-    
+```
