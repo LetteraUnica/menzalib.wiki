@@ -63,13 +63,42 @@ array([0.1, 0.1, 0.1])
 [0.86858896 0.86858896 0.86858896]
 ```
 ### Propagazione errore generico
-`dy(f, x, pcov,jac=None)`
-sia f:Rn->Rm e x in Rn, y=f(x) in Rm e pcov la matrice di covarianza di x `dy` calcola la matrice di covarianza di y. Detto in poche parole, propaga l'errore di una funzione generica.
-I parametri sono:
-- f: funzione che lega la x e la y
-- x: valore sperimentale o di fit
-- pcov: matrice di covarianza, o vettore di errori
-- jac: Opzionale, jacobiana di f, se non inserita viene calcolata numericamente
+    Data una variabile aleatoria x, calcola matrice di covarianza della
+    variabile aleatoria y=f(x). Nota che la matrice di covarianza corrisponde
+    all'errore al quadrato, di conseguenza in caso di funzione da R^n->R
+    si deve fare la radice per ottenere l'errore
+
+    Il calcolo di default è fatto probabilisticamente, ovvero non si propaga
+    l'errore usando la derivata ma si fa un sampling dalla distribuzione della x,
+    poi successivamente si ricostruisce la matrice di convarianza della y.
+    Questo metodo è esatto e funziona anche se la funzione f è in presenza di
+    un massimo o un minimo, tuttavia in questi casi la distribuzione della y
+    non è più gaussiana e vanno trattati con cura, la funzione notifica questo
+    con un warning.
+    L'unico problema di questo metodo è che potrebbe essere lento, sopratutto
+    nel caso di funzioni f molto complicate e/o con output in alta dimensione,
+    se la funzione risulta lenta si può abbassare il parametro n_samples, 
+    tenendo conto del fatto che l'errore relativo su ciascun elemento della
+    matrice di covarianza va come 1/sqrt(n_samples), di default n_samples=1e6 
+    cosi' l'errore è sulla terza cifra.
+
+    Se si vuole propagare gli errori col metodo "classico" si può passare
+    come argomento in jac una funzione che calcola la jacobiana nel punto x,
+    un buon pacchetto per calcolare la jacobiana senza smattare è jax,
+    sviluppato da google: https://github.com/google/jax
+
+    Args:
+        f(x, y, ...): funzione R^n->R^m che restituisce y=f(x)
+        x (tupla, array o numpy array): indica il punto in cui calcolare
+            la matrice di covarianza
+        pcov (2d array): Matrice di covarianza della variabile aleatoria x
+        jac (Callable, optional): Funzione che restituisce la matrice jacobiana
+            della funzione f in un punto x. Defaults to None
+        n_samples ([int, float], optional): Samples to draw from f. Defaults to 1e6.
+        seed (int, optional): seed of the random number generator. Defaults to 42.
+
+    Returns:
+        [float, 2d array]: Matrice di covarianza di y=f(x)
 ```python
 # Es: Calcolo l'errore di y=f(x)=x^2+1/sin(x) con x=2+-0.1
 >>> import menzalib as mz
