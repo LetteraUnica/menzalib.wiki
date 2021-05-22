@@ -71,7 +71,7 @@ L'unico problema di questo metodo è che potrebbe essere lento, sopratutto nel c
 Se si vuole propagare gli errori col metodo "classico" si può passare come argomento in jac una funzione che calcola la jacobiana nel punto x, un buon pacchetto per calcolare la jacobiana senza smattare è [jax](https://github.com/google/jax), sviluppato da google  
 
 ```python
-    def dy(f, x, pcov, jac=None, n_samples=1e6, seed=42)
+    def dy(f, x, pcov, jac=None, n_samples=1e6, seed=42):
     """
     Args:
         f(x, y, ...): funzione R^n->R^m che restituisce y=f(x)
